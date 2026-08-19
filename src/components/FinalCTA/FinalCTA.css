@@ -1,0 +1,315 @@
+/* ==========================================
+   FINAL CTA
+========================================== */
+
+.final-cta {
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 130px 8%;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(99, 102, 241, 0.12),
+      transparent 55%
+    ),
+    var(--bg-primary);
+}
+
+.final-cta .container {
+  position: relative;
+
+  z-index: 2;
+
+  width: 100%;
+
+  max-width: var(--container-width);
+
+  margin: 0 auto;
+}
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.cta-content {
+  position: relative;
+
+  max-width: 850px;
+
+  margin: 0 auto;
+
+  padding: 80px 50px;
+
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.035);
+
+  border: 1px solid var(--glass-border);
+
+  border-radius: var(--radius-xl);
+
+  backdrop-filter: blur(25px);
+
+  box-shadow:
+    var(--shadow-lg),
+    0 0 80px rgba(99, 102, 241, 0.08);
+
+  overflow: hidden;
+}
+
+/* ==========================================
+   ICON
+========================================== */
+
+.cta-icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 75px;
+  height: 75px;
+
+  margin: 0 auto 25px;
+
+  border-radius: 22px;
+
+  background: var(--gradient-primary);
+
+  color: var(--white);
+
+  font-size: 2rem;
+
+  box-shadow: var(--shadow-primary);
+}
+
+/* ==========================================
+   SUBTITLE
+========================================== */
+
+.cta-content .section-subtitle {
+  display: inline-block;
+
+  margin-bottom: 20px;
+
+  color: var(--primary);
+
+  font-size: 0.85rem;
+
+  font-weight: 700;
+
+  letter-spacing: 4px;
+
+  text-transform: uppercase;
+}
+
+/* ==========================================
+   HEADING
+========================================== */
+
+.cta-content h2 {
+  margin-bottom: 25px;
+
+  color: var(--text-primary);
+
+  font-family: var(--heading-font);
+
+  font-size: var(--h2);
+
+  line-height: 1.1;
+
+  letter-spacing: -2px;
+}
+
+.cta-content h2 span {
+  background: var(--gradient-text);
+
+  -webkit-background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+}
+
+/* ==========================================
+   DESCRIPTION
+========================================== */
+
+.cta-content p {
+  max-width: 650px;
+
+  margin: 0 auto;
+
+  color: var(--text-muted);
+
+  font-size: var(--text-lg);
+
+  line-height: 1.8;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.cta-actions {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 18px;
+
+  margin-top: 40px;
+}
+
+.cta-primary,
+.cta-secondary {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  padding: 16px 28px;
+
+  border-radius: var(--radius-full);
+
+  font-size: 0.95rem;
+
+  font-weight: 600;
+
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition),
+    color var(--transition);
+}
+
+/* Primary */
+
+.cta-primary {
+  background: var(--gradient-primary);
+
+  color: var(--white);
+
+  box-shadow: var(--shadow-primary);
+}
+
+.cta-primary:hover {
+  box-shadow: 0 20px 50px rgba(99, 102, 241, 0.35);
+}
+
+.cta-primary svg {
+  transition: transform var(--transition);
+}
+
+.cta-primary:hover svg {
+  transform: translateX(5px);
+}
+
+/* Secondary */
+
+.cta-secondary {
+  color: var(--text-primary);
+
+  border: 1px solid var(--border);
+
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.cta-secondary:hover {
+  border-color: var(--border-hover);
+
+  background: rgba(99, 102, 241, 0.08);
+}
+
+/* ==========================================
+   BACKGROUND GLOWS
+========================================== */
+
+.cta-glow {
+  position: absolute;
+
+  width: 450px;
+  height: 450px;
+
+  border-radius: 50%;
+
+  filter: blur(150px);
+
+  opacity: 0.14;
+
+  pointer-events: none;
+}
+
+.cta-glow-1 {
+  top: -200px;
+  left: -180px;
+
+  background: var(--primary);
+}
+
+.cta-glow-2 {
+  right: -180px;
+  bottom: -220px;
+
+  background: var(--accent);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+  .final-cta {
+    padding: 90px 5%;
+  }
+
+  .cta-content {
+    padding: 60px 25px;
+  }
+
+  .cta-content h2 {
+    font-size: 2.5rem;
+  }
+
+  .cta-content p {
+    font-size: 0.95rem;
+  }
+
+  .cta-actions {
+    flex-direction: column;
+
+    width: 100%;
+  }
+
+  .cta-primary,
+  .cta-secondary {
+    width: 100%;
+
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 576px) {
+  .final-cta {
+    padding: 70px 20px;
+  }
+
+  .cta-content {
+    padding: 50px 20px;
+  }
+
+  .cta-content h2 {
+    font-size: 2.1rem;
+  }
+
+  .cta-icon {
+    width: 65px;
+    height: 65px;
+
+    font-size: 1.7rem;
+  }
+}

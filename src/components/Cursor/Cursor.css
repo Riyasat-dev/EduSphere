@@ -1,0 +1,151 @@
+.custom-cursor-dot,
+.custom-cursor-outline {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  pointer-events: none;
+
+  z-index: 999999;
+
+  opacity: 0;
+
+  transform: translate(-50%, -50%);
+
+  will-change: left, top, transform, width, height;
+
+  transition: opacity 0.3s ease;
+}
+
+/* ========================================
+   INNER DOT
+======================================== */
+
+.custom-cursor-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #6366f1;
+
+  box-shadow:
+    0 0 8px rgba(99, 102, 241, 0.9),
+    0 0 20px rgba(99, 102, 241, 0.6),
+    0 0 35px rgba(139, 92, 246, 0.3);
+
+  transition:
+    width 0.25s ease,
+    height 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* ========================================
+   OUTER MAGNETIC RING
+======================================== */
+
+.custom-cursor-outline {
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid rgba(99, 102, 241, 0.55);
+
+  border-radius: 50%;
+
+  background: rgba(99, 102, 241, 0.025);
+
+  box-shadow:
+    0 0 20px rgba(99, 102, 241, 0.12),
+    inset 0 0 15px rgba(139, 92, 246, 0.04);
+
+  transition:
+    width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* ========================================
+   VISIBLE
+======================================== */
+
+.cursor-visible {
+  opacity: 1;
+}
+
+/* ========================================
+   MAGNETIC HOVER
+======================================== */
+
+body.cursor-hover .custom-cursor-dot {
+  width: 10px;
+  height: 10px;
+
+  background: #8b5cf6;
+
+  box-shadow:
+    0 0 10px rgba(139, 92, 246, 1),
+    0 0 25px rgba(139, 92, 246, 0.75),
+    0 0 45px rgba(99, 102, 241, 0.35);
+}
+
+body.cursor-hover .custom-cursor-outline {
+  width: 64px;
+  height: 64px;
+
+  border-color: rgba(139, 92, 246, 0.85);
+
+  background: rgba(99, 102, 241, 0.06);
+
+  box-shadow:
+    0 0 30px rgba(99, 102, 241, 0.2),
+    0 0 60px rgba(139, 92, 246, 0.08),
+    inset 0 0 20px rgba(139, 92, 246, 0.08);
+}
+
+/* ========================================
+   MAGNETIC ELEMENTS
+======================================== */
+
+.magnetic,
+[data-cursor="magnetic"] {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease;
+}
+
+.magnetic-active,
+[data-cursor="magnetic"]:hover {
+  will-change: transform;
+}
+
+/* ========================================
+   DESKTOP ONLY
+======================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body,
+  body * {
+    cursor: none !important;
+  }
+}
+
+/* ========================================
+   MOBILE / TOUCH
+======================================== */
+
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor-dot,
+  .custom-cursor-outline {
+    display: none !important;
+  }
+
+  html,
+  body,
+  body * {
+    cursor: auto !important;
+  }
+}

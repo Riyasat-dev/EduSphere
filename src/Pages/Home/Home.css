@@ -1,0 +1,50 @@
+/* ==========================================
+   EDUSPHERE — HOME PAGE
+========================================== */
+
+.home-page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+
+  background: var(--bg-primary);
+  color: var(--text-primary);
+
+  overflow: hidden;
+}
+
+/* ==========================================
+   GLOBAL SECTION SPACING
+========================================== */
+
+.home-page > section {
+  position: relative;
+  width: 100%;
+}
+
+/* ==========================================
+   NAVBAR OFFSET
+========================================== */
+
+.home-page {
+  padding-top: 0;
+}
+
+/* ==========================================
+   SMOOTH SELECTION
+========================================== */
+
+.home-page ::selection {
+  background: var(--primary);
+  color: var(--white);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+  .home-page {
+    overflow-x: hidden;
+  }
+}
